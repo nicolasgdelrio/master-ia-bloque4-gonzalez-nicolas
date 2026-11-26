@@ -1,0 +1,87 @@
+{
+  "caso": 2,
+  "correo": "El molino hace un ruido raro desde ayer, ¿podéis venir?",
+  "esperado": "incidencia",
+  "base": {
+    "respuesta": "Lo siento, no encontramos coincidencia con el nombre \"molinos\". ¿Podrías proporcionar el nombre correcto del negocio?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_202fc03a9f5f828671c33afc",
+        "parada": "tool_use",
+        "entrada": 309,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 15,
+        "segundos": 14.7657
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "molinos"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_36eb0189f4110abc29cca4a2",
+        "parada": "end_turn",
+        "entrada": 51,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 31,
+        "segundos": 11.128
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 744,
+    "salida": 46,
+    "segundos_modelo": 25.8937
+  },
+  "clasificacion": {
+    "tipo": "consulta",
+    "cliente": "Distribuidor de café para hostelería",
+    "lineas": [
+      {
+        "producto": "Molino",
+        "cantidad": 1
+      }
+    ],
+    "urgente": false,
+    "resumen": "El molino hace un ruido raro desde ayer y se solicita la visita del distribuidor para resolver el problema."
+  },
+  "local": {
+    "ruta": "directa",
+    "respuesta": "Lo siento, pero no puedo asistir personalmente a tu ubicación. ¿Puedes proporcionarme más información sobre el ruido? ¿Es un sonido agudo, bajo, o un ruido constante? ¿Está ubicado en algún lugar específico del molino?",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-886",
+        "entrada": 63,
+        "salida": 103,
+        "fase": "clasificador",
+        "segundos": 26.4627
+      },
+      {
+        "fase": "directa",
+        "modelo": "llama3.2:latest",
+        "entrada": 104,
+        "salida": 62,
+        "segundos": 12.8286,
+        "id": "chatcmpl-409",
+        "parada": "stop"
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 167,
+    "salida": 165,
+    "segundos_modelo": 39.2913
+  }
+}

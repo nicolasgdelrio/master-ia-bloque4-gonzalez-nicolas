@@ -1,0 +1,90 @@
+{
+  "correo": "¿Revisáis las máquinas en agosto?",
+  "fecha_utc": "2026-11-22T17:13:24.342359+00:00",
+  "modelo": "e3-llama32:latest",
+  "max_pasos": 8,
+  "sistema": "Eres agente de soporte técnico de Tostadero Retiro. Si vas a usar cliente_id, tu primera llamada debe ser buscar_cliente con el nombre del negocio. Espera el resultado y copia su id numérico en la siguiente llamada. Si no hay coincidencia, pide el nombre correcto. Haz una sola llamada a herramienta por paso. Si hay avería, registra una incidencia (alta si no pueden servir cafés). Consulta los pedidos reales. Si falta un dato, dilo y no inventes. Responde brevemente en español. Si se rechaza una acción, no la repitas.",
+  "descripcion_incidencia": "Registra avería concreta. No usar sin avería explícita ni aprobación humana.",
+  "respuesta": "Lo siento, no pude obtener el ID del cliente. ¿Puedes proporcionar el nombre correcto del negocio?",
+  "eventos": [
+    {
+      "evento": "modelo",
+      "paso": 1,
+      "modelo": "e3-llama32:latest",
+      "id": "msg_dac6fc76dfba2fcc31315be3",
+      "parada": "tool_use",
+      "entrada": 17,
+      "entrada_cache_lectura": 456,
+      "entrada_cache_escritura": 0,
+      "salida": 33,
+      "segundos": 12.496
+    },
+    {
+      "evento": "herramienta",
+      "paso": 1,
+      "nombre": "buscar_cliente",
+      "argumentos": {
+        "texto": "Revisás las máquinas en agosto"
+      },
+      "aprobada": null,
+      "resultado": []
+    },
+    {
+      "evento": "modelo",
+      "paso": 2,
+      "modelo": "e3-llama32:latest",
+      "id": "msg_e18f2c90573e44030e230ce1",
+      "parada": "tool_use",
+      "entrada": 33,
+      "entrada_cache_lectura": 472,
+      "entrada_cache_escritura": 0,
+      "salida": 16,
+      "segundos": 14.6136
+    },
+    {
+      "evento": "herramienta",
+      "paso": 2,
+      "nombre": "consultar_pedidos",
+      "argumentos": {
+        "cliente_id": []
+      },
+      "aprobada": null,
+      "resultado": {
+        "error": "Error binding parameter 1: type 'list' is not supported"
+      }
+    },
+    {
+      "evento": "modelo",
+      "paso": 3,
+      "modelo": "e3-llama32:latest",
+      "id": "msg_54bd80b34890fecb462ae71e",
+      "parada": "end_turn",
+      "entrada": 45,
+      "entrada_cache_lectura": 504,
+      "entrada_cache_escritura": 0,
+      "salida": 27,
+      "segundos": 13.1468
+    }
+  ],
+  "incidencias_antes": [
+    {
+      "id": 1,
+      "cliente_id": 1,
+      "maquina": "cafetera de dos grupos",
+      "descripcion": "La cafetera de dos grupos no calienta",
+      "prioridad": "alta",
+      "fecha": "2026-11-22"
+    }
+  ],
+  "incidencias_despues": [
+    {
+      "id": 1,
+      "cliente_id": 1,
+      "maquina": "cafetera de dos grupos",
+      "descripcion": "La cafetera de dos grupos no calienta",
+      "prioridad": "alta",
+      "fecha": "2026-11-22"
+    }
+  ],
+  "delta_incidencias": 0
+}

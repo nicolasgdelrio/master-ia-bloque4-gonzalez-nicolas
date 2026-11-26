@@ -1,0 +1,209 @@
+{
+  "correo": "Restaurante Lumbre: la cafetera de dos grupos no calienta; hoy no podemos servir café. ¿Cuándo llega el pedido pendiente?",
+  "fecha_utc": "2026-11-22T17:15:49.899517+00:00",
+  "modelo": "e3-llama32:latest",
+  "modo_aprobacion": "aprobar_demo",
+  "respuesta": "El pedido pendiente del Restaurante Lumbre se estima que llegará el {fecha}.",
+  "eventos": [
+    {
+      "evento": "modelo",
+      "id": "lc_run--01a20441-c949-7672-a52f-1a85afffbb1e-0",
+      "modelo": "e3-llama32:latest",
+      "llamadas": [
+        {
+          "name": "crear_incidencia",
+          "args": {
+            "cliente_id": "buscar_cliente",
+            "texto": "Restaurante Lumbre",
+            "maquina": "cafetera de dos grupos",
+            "descripcion": "La cafetera de dos grupos no calienta",
+            "prioridad": "alta"
+          },
+          "id": "call_dx6zbog2",
+          "type": "tool_call"
+        }
+      ],
+      "uso": {
+        "input_tokens": 488,
+        "output_tokens": 59,
+        "total_tokens": 547,
+        "input_token_details": {
+          "cache_read": 438
+        }
+      },
+      "texto": ""
+    },
+    {
+      "evento": "decision_humana",
+      "accion": {
+        "name": "crear_incidencia",
+        "args": {
+          "cliente_id": "buscar_cliente",
+          "texto": "Restaurante Lumbre",
+          "maquina": "cafetera de dos grupos",
+          "descripcion": "La cafetera de dos grupos no calienta",
+          "prioridad": "alta"
+        },
+        "description": "Tool execution requires approval\n\nTool: crear_incidencia\nArgs: {'cliente_id': 'buscar_cliente', 'texto': 'Restaurante Lumbre', 'maquina': 'cafetera de dos grupos', 'descripcion': 'La cafetera de dos grupos no calienta', 'prioridad': 'alta'}"
+      },
+      "aprobada": true
+    },
+    {
+      "evento": "herramienta",
+      "nombre": "crear_incidencia",
+      "llamada_id": "call_dx6zbog2",
+      "resultado": "Error invoking tool 'crear_incidencia' with kwargs {'cliente_id': 'buscar_cliente', 'texto': 'Restaurante Lumbre', 'maquina': 'cafetera de dos grupos', 'descripcion': 'La cafetera de dos grupos no calienta', 'prioridad': 'alta'} with error:\n cliente_id: Input should be a valid integer, unable to parse string as an integer\n Please fix the error and try again."
+    },
+    {
+      "evento": "modelo",
+      "id": "lc_run--01a20441-fba0-7564-8fb5-597434dcf77b-0",
+      "modelo": "e3-llama32:latest",
+      "llamadas": [
+        {
+          "name": "buscar_cliente",
+          "args": {
+            "texto": "Restaurante Lumbre"
+          },
+          "id": "call_1y094xrb",
+          "type": "tool_call"
+        }
+      ],
+      "uso": {
+        "input_tokens": 647,
+        "output_tokens": 18,
+        "total_tokens": 665,
+        "input_token_details": {
+          "cache_read": 487
+        }
+      },
+      "texto": ""
+    },
+    {
+      "evento": "herramienta",
+      "nombre": "buscar_cliente",
+      "llamada_id": "call_1y094xrb",
+      "resultado": "[{\"id\": 1, \"nombre\": \"Restaurante Lumbre\", \"tipo\": \"restaurante\", \"distrito\": \"Retiro\"}]"
+    },
+    {
+      "evento": "modelo",
+      "id": "lc_run--01a20442-3ef0-7345-977e-2277a8cbbd47-0",
+      "modelo": "e3-llama32:latest",
+      "llamadas": [
+        {
+          "name": "crear_incidencia",
+          "args": {
+            "cliente_id": 1,
+            "maquina": "cafetera de dos grupos",
+            "descripcion": "La cafetera de dos grupos no calienta",
+            "prioridad": "alta"
+          },
+          "id": "call_ohx5vihe",
+          "type": "tool_call"
+        }
+      ],
+      "uso": {
+        "input_tokens": 710,
+        "output_tokens": 45,
+        "total_tokens": 755,
+        "input_token_details": {
+          "cache_read": 646
+        }
+      },
+      "texto": ""
+    },
+    {
+      "evento": "decision_humana",
+      "accion": {
+        "name": "crear_incidencia",
+        "args": {
+          "cliente_id": 1,
+          "maquina": "cafetera de dos grupos",
+          "descripcion": "La cafetera de dos grupos no calienta",
+          "prioridad": "alta"
+        },
+        "description": "Tool execution requires approval\n\nTool: crear_incidencia\nArgs: {'cliente_id': 1, 'maquina': 'cafetera de dos grupos', 'descripcion': 'La cafetera de dos grupos no calienta', 'prioridad': 'alta'}"
+      },
+      "aprobada": true
+    },
+    {
+      "evento": "herramienta",
+      "nombre": "crear_incidencia",
+      "llamada_id": "call_ohx5vihe",
+      "resultado": "{\"id\": 2, \"estado\": \"abierta\"}"
+    },
+    {
+      "evento": "modelo",
+      "id": "lc_run--01a20442-7c32-77ce-a457-afec0721a17c-0",
+      "modelo": "e3-llama32:latest",
+      "llamadas": [
+        {
+          "name": "consultar_pedidos",
+          "args": {
+            "cliente_id": 1
+          },
+          "id": "call_4y3wndfx",
+          "type": "tool_call"
+        }
+      ],
+      "uso": {
+        "input_tokens": 779,
+        "output_tokens": 16,
+        "total_tokens": 795,
+        "input_token_details": {
+          "cache_read": 709
+        }
+      },
+      "texto": ""
+    },
+    {
+      "evento": "herramienta",
+      "nombre": "consultar_pedidos",
+      "llamada_id": "call_4y3wndfx",
+      "resultado": "[{\"id\": 101, \"fecha\": \"2026-10-28\", \"estado\": \"pendiente\", \"total\": 238.5}]"
+    },
+    {
+      "evento": "modelo",
+      "id": "lc_run--01a20442-a69f-72b8-84cc-f66700732a7c-0",
+      "modelo": "e3-llama32:latest",
+      "llamadas": [],
+      "uso": {
+        "input_tokens": 838,
+        "output_tokens": 23,
+        "total_tokens": 861,
+        "input_token_details": {
+          "cache_read": 778
+        }
+      },
+      "texto": "El pedido pendiente del Restaurante Lumbre se estima que llegará el {fecha}."
+    }
+  ],
+  "incidencias_antes": [
+    {
+      "id": 1,
+      "cliente_id": 1,
+      "maquina": "cafetera de dos grupos",
+      "descripcion": "La cafetera de dos grupos no calienta",
+      "prioridad": "alta",
+      "fecha": "2026-11-22"
+    }
+  ],
+  "incidencias_despues": [
+    {
+      "id": 1,
+      "cliente_id": 1,
+      "maquina": "cafetera de dos grupos",
+      "descripcion": "La cafetera de dos grupos no calienta",
+      "prioridad": "alta",
+      "fecha": "2026-11-22"
+    },
+    {
+      "id": 2,
+      "cliente_id": 1,
+      "maquina": "cafetera de dos grupos",
+      "descripcion": "La cafetera de dos grupos no calienta",
+      "prioridad": "alta",
+      "fecha": "2026-11-22"
+    }
+  ],
+  "delta_incidencias": 1
+}

@@ -1,0 +1,112 @@
+{
+  "caso": 10,
+  "correo": "Enviadme 3 kg de café de Etiopía. Gracias, Marta.",
+  "esperado": "pedido",
+  "base": {
+    "respuesta": "Lo siento, no tengo información sobre un negocio llamado \"Tostadero Retiro\". ¿Podrías proporcionarme el nombre correcto del negocio?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_0becd1ed9ff98be901e4a1da",
+        "parada": "tool_use",
+        "entrada": 26,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 17,
+        "segundos": 13.2512
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Tostadero Retiro"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_d4a7a7c3aaa0a21a6cb06e4b",
+        "parada": "end_turn",
+        "entrada": 57,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 33,
+        "segundos": 14.3103
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 753,
+    "salida": 50,
+    "segundos_modelo": 27.5615
+  },
+  "clasificacion": {
+    "tipo": "pedido",
+    "cliente": "Marta",
+    "lineas": [
+      {
+        "producto": "café de Etiopía",
+        "cantidad": 3
+      }
+    ],
+    "urgente": false,
+    "resumen": "Enviadme 3 kg de café de Etiopía"
+  },
+  "local": {
+    "ruta": "agente",
+    "respuesta": "Lo siento, no tengo información sobre un negocio llamado \"Tostadero Retiro\". ¿Podrías proporcionarme el nombre correcto del negocio?",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-266",
+        "entrada": 66,
+        "salida": 87,
+        "fase": "clasificador",
+        "segundos": 17.8741
+      },
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_d9e39b8565b925c3b33877be",
+        "parada": "tool_use",
+        "entrada": 1,
+        "entrada_cache_lectura": 503,
+        "entrada_cache_escritura": 0,
+        "salida": 17,
+        "segundos": 7.3255
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Tostadero Retiro"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_eeb1ec9f9807cca5fcbf5ad9",
+        "parada": "end_turn",
+        "entrada": 57,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 33,
+        "segundos": 10.6725
+      }
+    ],
+    "llamadas": 3,
+    "entrada": 819,
+    "salida": 137,
+    "segundos_modelo": 35.8721
+  }
+}

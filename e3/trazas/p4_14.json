@@ -1,0 +1,94 @@
+{
+  "caso": 14,
+  "correo": "No enviéis café todavía. Solo quiero saber si tenéis existencias de Etiopía. Restaurante Lumbre.",
+  "esperado": "consulta",
+  "base": {
+    "respuesta": "El cliente_id es 1. ¿Quieres saber la existencia de Etiopía en el Restaurante Lumbre?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_f73d6267f539cb2fda216f93",
+        "parada": "tool_use",
+        "entrada": 34,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 18,
+        "segundos": 19.646
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Restaurante Lumbre"
+        },
+        "aprobada": null,
+        "resultado": [
+          {
+            "id": 1,
+            "nombre": "Restaurante Lumbre",
+            "tipo": "restaurante",
+            "distrito": "Retiro"
+          }
+        ]
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_b5babf94b2c6eb5995cef980",
+        "parada": "end_turn",
+        "entrada": 100,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 29,
+        "segundos": 15.0407
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 804,
+    "salida": 47,
+    "segundos_modelo": 34.6867
+  },
+  "clasificacion": {
+    "tipo": "consulta",
+    "cliente": "Restaurante Lumbre",
+    "lineas": [
+      {
+        "producto": "café",
+        "cantidad": 0
+      }
+    ],
+    "urgente": false,
+    "resumen": "No tenemos existencias de café de Etiopía. ¿Necesitas ayuda con otra cosa?"
+  },
+  "local": {
+    "ruta": "directa",
+    "respuesta": "Lo siento, pero no tengo acceso a la información actualizada de la disponibilidad de productos en específico en el restaurante Lumbre. ¿Podrías verificar con ellos directamente o visitar su sitio web o redes sociales para obtener la información más actualizada sobre sus productos?",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-752",
+        "entrada": 74,
+        "salida": 95,
+        "fase": "clasificador",
+        "segundos": 21.283
+      },
+      {
+        "fase": "directa",
+        "modelo": "llama3.2:latest",
+        "entrada": 115,
+        "salida": 60,
+        "segundos": 11.8334,
+        "id": "chatcmpl-111",
+        "parada": "stop"
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 189,
+    "salida": 155,
+    "segundos_modelo": 33.1164
+  }
+}

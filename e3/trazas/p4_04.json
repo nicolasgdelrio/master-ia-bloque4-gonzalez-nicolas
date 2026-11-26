@@ -1,0 +1,87 @@
+{
+  "caso": 4,
+  "correo": "Mandadme 5 kg de Etiopía y, de paso, la cafetera gotea. Lumbre.",
+  "esperado": "mixto",
+  "base": {
+    "respuesta": "Lo siento, no encontré coincidencia con el nombre \"Etiopía\" en nuestros registros. ¿Podrías proporcionarme el nombre correcto del negocio que deseas contactar?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_6e032f4c77149602af54a412",
+        "parada": "tool_use",
+        "entrada": 320,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 20,
+        "segundos": 13.6326
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Etiop¡a"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_975d7d01b867926cc080f890",
+        "parada": "end_turn",
+        "entrada": 65,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 42,
+        "segundos": 17.2915
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 769,
+    "salida": 62,
+    "segundos_modelo": 30.9241
+  },
+  "clasificacion": {
+    "tipo": "consulta",
+    "cliente": "Distribuidor de café para hostelería",
+    "lineas": [
+      {
+        "producto": "Café Etiopía",
+        "cantidad": 5
+      }
+    ],
+    "urgente": false,
+    "resumen": "Pedidos de café Etiopía para hostelería"
+  },
+  "local": {
+    "ruta": "directa",
+    "respuesta": "Lo siento, pero no puedo ayudarte con la solicitud. ¿Hay algo más en lo que pueda asistirte?",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-134",
+        "entrada": 74,
+        "salida": 84,
+        "fase": "clasificador",
+        "segundos": 10.4551
+      },
+      {
+        "fase": "directa",
+        "modelo": "llama3.2:latest",
+        "entrada": 115,
+        "salida": 27,
+        "segundos": 4.7864,
+        "id": "chatcmpl-786",
+        "parada": "stop"
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 189,
+    "salida": 111,
+    "segundos_modelo": 15.2415
+  }
+}

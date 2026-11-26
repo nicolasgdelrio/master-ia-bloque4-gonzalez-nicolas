@@ -1,0 +1,87 @@
+{
+  "caso": 7,
+  "correo": "Qué maravilla: otra vez el molino averiado. Así da gusto abrir el bar. Necesitamos que lo reparéis. Bar La Esquina.",
+  "esperado": "incidencia",
+  "base": {
+    "respuesta": "Lamento informar que no encontramos coincidencia con el nombre \"Bar La Esquina\" en nuestro sistema. ¿Podrías proporcionarme el nombre exacto del bar para que pueda buscarlo correctamente?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_934d0882507e4aa91313783f",
+        "parada": "tool_use",
+        "entrada": 40,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 16,
+        "segundos": 10.4804
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Bar La Esquina"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_d2ac02d60c29c3f0b9de4542",
+        "parada": "end_turn",
+        "entrada": 70,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 44,
+        "segundos": 11.6146
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 780,
+    "salida": 60,
+    "segundos_modelo": 22.095
+  },
+  "clasificacion": {
+    "tipo": "consulta",
+    "cliente": "Bar La Esquina",
+    "lineas": [
+      {
+        "producto": "Molino",
+        "cantidad": 1
+      }
+    ],
+    "urgente": true,
+    "resumen": "Necesitamos reparar el molino que ha fallado y nos permite abrir el bar."
+  },
+  "local": {
+    "ruta": "directa",
+    "respuesta": "Lo siento, pero no puedo ayudar con la reparación física del molino o realizar trabajos en el bar La Esquina. ¿Hay algo más en lo que pueda ayudarte?",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-599",
+        "entrada": 80,
+        "salida": 83,
+        "fase": "clasificador",
+        "segundos": 17.8919
+      },
+      {
+        "fase": "directa",
+        "modelo": "llama3.2:latest",
+        "entrada": 121,
+        "salida": 41,
+        "segundos": 16.7076,
+        "id": "chatcmpl-607",
+        "parada": "stop"
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 201,
+    "salida": 124,
+    "segundos_modelo": 34.5995
+  }
+}

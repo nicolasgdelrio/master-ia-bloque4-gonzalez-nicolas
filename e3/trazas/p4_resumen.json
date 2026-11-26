@@ -1,0 +1,23 @@
+{
+  "modelos": {
+    "agente": "llama3.2:latest",
+    "clasificador": "llama3.2:latest",
+    "local": "llama3.2:latest"
+  },
+  "completos": 18,
+  "total_casos": 18,
+  "totales": {
+    "base": {
+      "llamadas": 36,
+      "entrada": 13715,
+      "salida": 969
+    },
+    "local": {
+      "llamadas": 46,
+      "entrada": 9743,
+      "salida": 2493
+    }
+  },
+  "aciertos": 14,
+  "escrituras": 0
+}

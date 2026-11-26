@@ -1,0 +1,112 @@
+{
+  "caso": 15,
+  "correo": "El último pedido llegó con las bolsas rotas. Por favor, revisad la incidencia. Hotel Prado Suites.",
+  "esperado": "incidencia",
+  "base": {
+    "respuesta": "Lo siento, pero no tengo información sobre pedidos para el cliente Hotel Prado Suites. ¿Podrías proporcionar el nombre correcto del negocio?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_e0f3a374dc794f6abe352ca7",
+        "parada": "tool_use",
+        "entrada": 31,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 16,
+        "segundos": 8.2607
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "consultar_pedidos",
+        "argumentos": {
+          "cliente_id": null
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_c1493f03eeac35ab84368e66",
+        "parada": "end_turn",
+        "entrada": 61,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 33,
+        "segundos": 9.8608
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 762,
+    "salida": 49,
+    "segundos_modelo": 18.1215
+  },
+  "clasificacion": {
+    "tipo": "incidencia",
+    "cliente": "Hotel Prado Suites",
+    "lineas": [
+      {
+        "producto": "Bolsas de café",
+        "cantidad": 1
+      }
+    ],
+    "urgente": true,
+    "resumen": "El último pedido llegó con las bolsas rotas. Revisad la incidencia."
+  },
+  "local": {
+    "ruta": "agente",
+    "respuesta": "Lo siento, pero no tengo información sobre pedidos para el cliente Hotel Prado Suites. ¿Podrías proporcionar el nombre correcto del negocio?",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-161",
+        "entrada": 71,
+        "salida": 90,
+        "fase": "clasificador",
+        "segundos": 17.5356
+      },
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_8662b00c786d47f0480ca8d6",
+        "parada": "tool_use",
+        "entrada": 31,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 16,
+        "segundos": 17.1612
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "consultar_pedidos",
+        "argumentos": {
+          "cliente_id": null
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_baa3ed11e7869caa47c415f5",
+        "parada": "end_turn",
+        "entrada": 61,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 33,
+        "segundos": 8.9079
+      }
+    ],
+    "llamadas": 3,
+    "entrada": 833,
+    "salida": 139,
+    "segundos_modelo": 43.6047
+  }
+}

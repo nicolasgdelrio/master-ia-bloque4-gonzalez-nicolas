@@ -1,0 +1,87 @@
+{
+  "caso": 12,
+  "correo": "¿Cuál es el precio por kilo del blend y cuánto cuesta el envío? Panadería Ibiza.",
+  "esperado": "consulta",
+  "base": {
+    "respuesta": "Lo siento, pero no tengo información sobre el precio del blend o el envío para la Panadería Ibiza. ¿Podrías proporcionar más detalles o verificar si el nombre del negocio es correcto?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_e5b6ca7c5efe2acb079bfc9e",
+        "parada": "tool_use",
+        "entrada": 32,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 21,
+        "segundos": 8.4908
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "stock_producto",
+        "argumentos": {
+          "texto": "Panader©a Ibiza"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_2445b377c59609f8a62d7a4e",
+        "parada": "end_turn",
+        "entrada": 64,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 45,
+        "segundos": 15.7481
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 766,
+    "salida": 66,
+    "segundos_modelo": 24.2389
+  },
+  "clasificacion": {
+    "tipo": "consulta",
+    "cliente": "Panadería Ibiza",
+    "lineas": [
+      {
+        "producto": "Blend de café",
+        "cantidad": 1
+      }
+    ],
+    "urgente": true,
+    "resumen": "Información sobre el precio del blend de café y el costo del envío para la Panadería Ibiza"
+  },
+  "local": {
+    "ruta": "directa",
+    "respuesta": "Lo siento, pero no tengo acceso a información en tiempo real y no puedo verificar el precio actual del blend o el envío. Para obtener la información más actualizada, te recomiendo consultar el sitio web de Panadería Ibiza o comunicarte directamente con ellos.",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-234",
+        "entrada": 72,
+        "salida": 87,
+        "fase": "clasificador",
+        "segundos": 20.3479
+      },
+      {
+        "fase": "directa",
+        "modelo": "llama3.2:latest",
+        "entrada": 113,
+        "salida": 57,
+        "segundos": 31.4228,
+        "id": "chatcmpl-989",
+        "parada": "stop"
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 185,
+    "salida": 144,
+    "segundos_modelo": 51.7707
+  }
+}

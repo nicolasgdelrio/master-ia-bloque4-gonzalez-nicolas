@@ -1,0 +1,116 @@
+{
+  "caso": 13,
+  "correo": "En Cafetería Atocha 12 la cafetera pierde agua. Además, enviadnos 8 kg de blend.",
+  "esperado": "mixto",
+  "base": {
+    "respuesta": "Lo siento, no encontré coincidencia con el nombre \"Cafetería Atocha 12\". ¿Podrías proporcionarme el nombre correcto del negocio?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_fa12fa8204b56d94cad8e6fe",
+        "parada": "tool_use",
+        "entrada": 33,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 23,
+        "segundos": 32.574
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Cafetería Atocha 12"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_56d4d28150a4c478898c34f0",
+        "parada": "end_turn",
+        "entrada": 68,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 38,
+        "segundos": 12.4766
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 771,
+    "salida": 61,
+    "segundos_modelo": 45.0506
+  },
+  "clasificacion": {
+    "tipo": "pedido",
+    "cliente": "Cafetería Atocha 12",
+    "lineas": [
+      {
+        "producto": "cafetera",
+        "cantidad": 1
+      },
+      {
+        "producto": "blend",
+        "cantidad": 8
+      }
+    ],
+    "urgente": true,
+    "resumen": "enviar cafetera y blend"
+  },
+  "local": {
+    "ruta": "agente",
+    "respuesta": "Lo siento, no encontré coincidencia con el nombre \"Cafetería Atocha 12\". ¿Podrías proporcionarme el nombre correcto del negocio?",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-36",
+        "entrada": 73,
+        "salida": 94,
+        "fase": "clasificador",
+        "segundos": 17.948
+      },
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_85720a1a851237f7fedec389",
+        "parada": "tool_use",
+        "entrada": 1,
+        "entrada_cache_lectura": 510,
+        "entrada_cache_escritura": 0,
+        "salida": 23,
+        "segundos": 15.7503
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Cafetería Atocha 12"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_1ee83c7bd0bfc3dbecdf1d82",
+        "parada": "end_turn",
+        "entrada": 1,
+        "entrada_cache_lectura": 259,
+        "entrada_cache_escritura": 0,
+        "salida": 38,
+        "segundos": 12.8134
+      }
+    ],
+    "llamadas": 3,
+    "entrada": 844,
+    "salida": 155,
+    "segundos_modelo": 46.5117
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "caso": 17,
+  "correo": "Soy de Cafetería Luna Azul. ¿Vendéis vasos compostables?",
+  "esperado": "consulta",
+  "base": {
+    "respuesta": "Lo siento, no encontramos coincidencia con el nombre \"Cafetería Luna Azul\". ¿Podrías proporcionarme el nombre correcto del negocio para que pueda buscar el cliente correspondiente?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_a44e10b4d1f910a9160525b2",
+        "parada": "tool_use",
+        "entrada": 24,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 21,
+        "segundos": 9.9772
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Cafetería Luna Azul"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_00f3e3b66f57ddb469a91765",
+        "parada": "end_turn",
+        "entrada": 57,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 44,
+        "segundos": 6.9699
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 751,
+    "salida": 65,
+    "segundos_modelo": 16.9471
+  },
+  "clasificacion": {
+    "tipo": "consulta",
+    "cliente": "Cafetería Luna Azul",
+    "lineas": [
+      {
+        "producto": "Vasos compostables",
+        "cantidad": 1000
+      }
+    ],
+    "urgente": false,
+    "resumen": "Sí, vendemos vasos compostables. ¿Necesitas más información?"
+  },
+  "local": {
+    "ruta": "directa",
+    "respuesta": "Lo siento, pero no tengo información sobre el producto que estás solicitando. Requiere verificación.",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-712",
+        "entrada": 64,
+        "salida": 93,
+        "fase": "clasificador",
+        "segundos": 11.9042
+      },
+      {
+        "fase": "directa",
+        "modelo": "llama3.2:latest",
+        "entrada": 105,
+        "salida": 24,
+        "segundos": 8.2051,
+        "id": "chatcmpl-40",
+        "parada": "stop"
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 169,
+    "salida": 117,
+    "segundos_modelo": 20.1093
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "caso": 3,
+  "correo": "¿Tenéis café descafeinado de especialidad?",
+  "esperado": "consulta",
+  "base": {
+    "respuesta": "Lo siento, no encontramos café descafeinado de especialidad en nuestro catálogo. ¿Podrías proporcionarme más información sobre el tipo de café que estás buscando?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_7599613b3acab486d6135a5a",
+        "parada": "tool_use",
+        "entrada": 18,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 22,
+        "segundos": 4.4262
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "cafe descafeinado de especialidad"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_b0a2b449c27b3f01cce60a22",
+        "parada": "end_turn",
+        "entrada": 54,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 42,
+        "segundos": 8.2549
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 742,
+    "salida": 64,
+    "segundos_modelo": 12.6811
+  },
+  "clasificacion": {
+    "tipo": "consulta",
+    "cliente": "Distribuidor de café para hostelería",
+    "lineas": [
+      {
+        "producto": "Café descafeinado de especialidad",
+        "cantidad": 1000
+      },
+      {
+        "producto": "Café de alta calidad",
+        "cantidad": 500
+      },
+      {
+        "producto": "Café orgánico",
+        "cantidad": 200
+      }
+    ],
+    "urgente": false,
+    "resumen": "Ofrecemos una variedad de cafés de alta calidad, incluyendo café descafeinado de especialidad, café de alta calidad y café orgánico."
+  },
+  "local": {
+    "ruta": "directa",
+    "respuesta": "Lo siento, pero no tengo información sobre el estado actual de nuestros productos. ¿Puedo ayudarte con algo más?",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-932",
+        "entrada": 58,
+        "salida": 154,
+        "fase": "clasificador",
+        "segundos": 21.6857
+      },
+      {
+        "fase": "directa",
+        "modelo": "llama3.2:latest",
+        "entrada": 99,
+        "salida": 27,
+        "segundos": 7.1435,
+        "id": "chatcmpl-60",
+        "parada": "stop"
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 157,
+    "salida": 181,
+    "segundos_modelo": 28.8292
+  }
+}

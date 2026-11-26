@@ -1,0 +1,91 @@
+{
+  "caso": 6,
+  "correo": "Buenas, ¿la factura de septiembre ya está emitida?",
+  "esperado": "consulta",
+  "base": {
+    "respuesta": "Lo siento, pero no tengo información sobre la factura de septiembre. ¿Podrías proporcionarme el nombre del negocio para buscar en la base de datos?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_0f82aeb1a202353325c742b5",
+        "parada": "tool_use",
+        "entrada": 306,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 16,
+        "segundos": 12.4103
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "consultar_pedidos",
+        "argumentos": {
+          "cliente_id": null
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_3388dbd7a9decf18582b987f",
+        "parada": "end_turn",
+        "entrada": 50,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 34,
+        "segundos": 25.7128
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 740,
+    "salida": 50,
+    "segundos_modelo": 38.1231
+  },
+  "clasificacion": {
+    "tipo": "consulta",
+    "cliente": "Distribuidor de café para hostelería",
+    "lineas": [
+      {
+        "producto": "Factura de septiembre",
+        "cantidad": 1
+      },
+      {
+        "producto": "Información adicional",
+        "cantidad": 1
+      }
+    ],
+    "urgente": false,
+    "resumen": "La factura de septiembre se está trabajando en ello, te informare cuando esté lista"
+  },
+  "local": {
+    "ruta": "directa",
+    "respuesta": "Lo siento, no tengo información sobre facturas específicas. Requiere verificación para obtener detalles de envíos o facturas.",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-951",
+        "entrada": 60,
+        "salida": 110,
+        "fase": "clasificador",
+        "segundos": 20.5507
+      },
+      {
+        "fase": "directa",
+        "modelo": "llama3.2:latest",
+        "entrada": 101,
+        "salida": 30,
+        "segundos": 11.7625,
+        "id": "chatcmpl-408",
+        "parada": "stop"
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 161,
+    "salida": 140,
+    "segundos_modelo": 32.3132
+  }
+}

@@ -1,0 +1,28 @@
+FROM llama3.2:latest
+PARAMETER temperature 0
+TEMPLATE """<|start_header_id|>system<|end_header_id|>
+
+{{ .System }}
+{{- if .Tools }}
+
+Herramientas disponibles. Si falta una operación, llama a una herramienta y espera su resultado. Usa el resultado como evidencia; si faltan operaciones, sigue llamando a herramientas antes de responder. Para llamar, emite exclusivamente {"name":"nombre","parameters":{...}} con argumentos literales.
+{{ range .Tools }}{{ . }}
+{{ end }}
+{{- end }}<|eot_id|>
+{{- range .Messages }}
+{{- if eq .Role "user" }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Content }}<|eot_id|>
+{{- else if eq .Role "assistant" }}<|start_header_id|>assistant<|end_header_id|>
+
+{{- if .ToolCalls }}{{ range .ToolCalls }}
+{"name":"{{ .Function.Name }}","parameters":{{ .Function.Arguments }}}{{ end }}
+{{- else }}
+{{ .Content }}{{ end }}<|eot_id|>
+{{- else if eq .Role "tool" }}<|start_header_id|>ipython<|end_header_id|>
+
+{{ .Content }}<|eot_id|>
+{{- end }}
+{{- end }}<|start_header_id|>assistant<|end_header_id|>
+
+"""

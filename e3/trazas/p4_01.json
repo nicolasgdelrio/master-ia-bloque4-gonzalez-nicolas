@@ -1,0 +1,112 @@
+{
+  "caso": 1,
+  "correo": "Necesito 20 kg del blend de hostelería para el viernes. Bar La Esquina.",
+  "esperado": "pedido",
+  "base": {
+    "respuesta": "Lo siento, no encontré coincidencia con el nombre \"Bar La Esquina\". ¿Podrías proporcionarme el nombre correcto del negocio?",
+    "eventos": [
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_dc9854f58d70b771bce50f92",
+        "parada": "tool_use",
+        "entrada": 28,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 16,
+        "segundos": 16.7372
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Bar La Esquina"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_99b297e0e89eb5e877d9b856",
+        "parada": "end_turn",
+        "entrada": 58,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 33,
+        "segundos": 12.9863
+      }
+    ],
+    "llamadas": 2,
+    "entrada": 756,
+    "salida": 49,
+    "segundos_modelo": 29.7235
+  },
+  "clasificacion": {
+    "tipo": "pedido",
+    "cliente": "Bar La Esquina",
+    "lineas": [
+      {
+        "producto": "blend de hostelería",
+        "cantidad": 20
+      }
+    ],
+    "urgente": true,
+    "resumen": "Pedir 20 kg de blend de hostelería para el viernes."
+  },
+  "local": {
+    "ruta": "agente",
+    "respuesta": "Lo siento, no encontré coincidencia con el nombre \"Bar La Esquina\". ¿Podrías proporcionarme el nombre correcto del negocio?",
+    "eventos": [
+      {
+        "modelo": "llama3.2:latest",
+        "id": "chatcmpl-737",
+        "entrada": 68,
+        "salida": 81,
+        "fase": "clasificador",
+        "segundos": 29.2075
+      },
+      {
+        "evento": "modelo",
+        "paso": 1,
+        "modelo": "llama3.2:latest",
+        "id": "msg_0724d3448433e4038e7171e4",
+        "parada": "tool_use",
+        "entrada": 28,
+        "entrada_cache_lectura": 478,
+        "entrada_cache_escritura": 0,
+        "salida": 16,
+        "segundos": 8.4419
+      },
+      {
+        "evento": "herramienta",
+        "paso": 1,
+        "nombre": "buscar_cliente",
+        "argumentos": {
+          "texto": "Bar La Esquina"
+        },
+        "aprobada": null,
+        "resultado": []
+      },
+      {
+        "evento": "modelo",
+        "paso": 2,
+        "modelo": "llama3.2:latest",
+        "id": "msg_86b2972c20802fb7fa48f6c5",
+        "parada": "end_turn",
+        "entrada": 58,
+        "entrada_cache_lectura": 192,
+        "entrada_cache_escritura": 0,
+        "salida": 33,
+        "segundos": 6.1251
+      }
+    ],
+    "llamadas": 3,
+    "entrada": 824,
+    "salida": 130,
+    "segundos_modelo": 43.7745
+  }
+}

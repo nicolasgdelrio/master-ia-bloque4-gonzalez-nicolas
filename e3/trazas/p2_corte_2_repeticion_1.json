@@ -1,0 +1,74 @@
+{
+  "correo": "Restaurante Lumbre: la cafetera de dos grupos no calienta; hoy no podemos servir café. ¿Cuándo llega el pedido pendiente?",
+  "fecha_utc": "2026-11-22T17:19:31.942604+00:00",
+  "modelo": "e3-llama32:latest",
+  "max_pasos": 2,
+  "sistema": "Eres agente de soporte técnico de Tostadero Retiro. Si vas a usar cliente_id, tu primera llamada debe ser buscar_cliente con el nombre del negocio. Espera el resultado y copia su id numérico en la siguiente llamada. Si no hay coincidencia, pide el nombre correcto. Haz una sola llamada a herramienta por paso. Si hay avería, registra una incidencia (alta si no pueden servir cafés). Consulta los pedidos reales. Si falta un dato, dilo y no inventes. Responde brevemente en español. Si se rechaza una acción, no la repitas.",
+  "modo_aprobacion": "aprobar_demo",
+  "descripcion_incidencia": "Registra avería concreta. No usar sin avería explícita ni aprobación humana.",
+  "respuesta": "Se ha alcanzado el límite de pasos. Escalo el caso a una persona.",
+  "eventos": [
+    {
+      "evento": "modelo",
+      "paso": 1,
+      "modelo": "e3-llama32:latest",
+      "id": "msg_52009d583df035d421c9feb4",
+      "parada": "tool_use",
+      "entrada": 60,
+      "entrada_cache_lectura": 438,
+      "entrada_cache_escritura": 0,
+      "salida": 59,
+      "segundos": 6.8361
+    },
+    {
+      "evento": "herramienta",
+      "paso": 1,
+      "nombre": "crear_incidencia",
+      "argumentos": {
+        "prioridad": "alta",
+        "cliente_id": "buscar_cliente",
+        "texto": "Restaurante Lumbre",
+        "maquina": "cafetera de dos grupos",
+        "descripcion": "La cafetera de dos grupos no calienta"
+      },
+      "aprobada": true,
+      "resultado": {
+        "error": "crear_incidencia() got an unexpected keyword argument 'texto'"
+      }
+    },
+    {
+      "evento": "modelo",
+      "paso": 2,
+      "modelo": "e3-llama32:latest",
+      "id": "msg_ac64544be4286bedcdd2326e",
+      "parada": "tool_use",
+      "entrada": 84,
+      "entrada_cache_lectura": 497,
+      "entrada_cache_escritura": 0,
+      "salida": 46,
+      "segundos": 6.0832
+    },
+    {
+      "evento": "herramienta",
+      "paso": 2,
+      "nombre": "crear_incidencia",
+      "argumentos": {
+        "cliente_id": "buscar_cliente",
+        "descripcion": "La cafetera de dos grupos no calienta",
+        "maquina": "cafetera de dos grupos",
+        "prioridad": "alta"
+      },
+      "aprobada": true,
+      "resultado": {
+        "error": "Cliente inexistente; utiliza buscar_cliente"
+      }
+    },
+    {
+      "evento": "limite",
+      "max_pasos": 2
+    }
+  ],
+  "incidencias_antes": [],
+  "incidencias_despues": [],
+  "delta_incidencias": 0
+}
